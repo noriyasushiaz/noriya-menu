@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORIYA | Sushi & Rolls</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:#090909;border-bottom:1px solid #922020}
+.logo{font-size:42px;font-weight:900;letter-spacing:7px;color:#e32c35}
+header p{color:#aaa;margin-top:8px;letter-spacing:3px;font-size:12px}
+.hero{text-align:center;padding:55px 15px 40px;background:linear-gradient(140deg,#250909,#101010 65%)}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero h1 span{color:#ed3039}
+.hero p{color:#bbb;line-height:1.7}
+.btn{display:inline-block;background:#c9212b;color:white;padding:14px 25px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:20px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px 10px}
+nav button{background:#242424;color:white;border:1px solid #444;padding:11px 17px;border-radius:25px;cursor:pointer}
+nav button.active,nav button:hover{background:#c9212b;border-color:#c9212b}
+.container{max-width:1100px;margin:auto;padding:15px}
+.section-title{text-align:center;font-size:25px;margin:30px 0}
+.section-title span{color:#e52b35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:20px;transition:.2s}
+.card:hover{border-color:#c9212b;transform:translateY(-3px)}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:#aaa;font-size:13px;line-height:1.6;min-height:35px}
+.price{color:#f0444c;font-size:21px;font-weight:bold;margin-top:15px}
+.card a{display:block;text-align:center;background:#c9212b;color:white;text-decoration:none;padding:11px;border-radius:6px;margin-top:15px}
+.set-card{background:linear-gradient(145deg,#292020,#191919);border:1px solid #633030}
+.set-card h3{color:#ff555b}
+.set-card p{white-space:pre-line}
+.info{background:#191919;text-align:center;padding:35px 15px;margin-top:50px;line-height:2}
+.info h2{color:#ed3039;margin-bottom:12px}
+footer{text-align:center;background:#080808;padding:25px;color:#888;font-size:13px}
+footer strong{color:#ed3039}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NORIYA</div>
+<p>SUSHI & ROLLS</p>
+</header>
+
+<section class="hero">
+<h1>Dadın <span>ünvanı</span></h1>
+<p>Hər tikədə xüsusi dad.<br>Sevgi ilə hazırlanmış sushi və rollar.</p>
+<a class="btn" href="https://www.instagram.com/noriya_sushi/" target="_blank">SİFARİŞ ET</a>
+</section>
+
+<nav>
+<button class="active" onclick="showCategory('all',this)">Hamısı</button>
+<button onclick="showCategory('maki',this)">Maki</button>
+<button onclick="showCategory('classic',this)">Classic</button>
+<button onclick="showCategory('hot',this)">Hot</button>
+<button onclick="showCategory('baked',this)">Baked</button>
+<button onclick="showCategory('sets',this)">Setlər</button>
+</nav>
+
+<main class="container">
+<h2 class="section-title">NORİYA <span>MENYU</span></h2>
+<div class="grid" id="menu">
+
+<div class="card" data-cat="maki">
+<h3>Kappa Maki</h3><p>Xiyar ilə hazırlanmış maki.</p>
+<div class="price">4.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="maki">
+<h3>Avocado Maki</h3><p>Avokado ilə hazırlanmış maki.</p>
+<div class="price">4.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="maki">
+<h3>Cheese Maki</h3><p>Krem pendir ilə hazırlanmış maki.</p>
+<div class="price">4.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="maki">
+<h3>Surimi Maki</h3><p>Surimi ilə hazırlanmış maki.</p>
+<div class="price">4.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>Philadelphia</h3><p>Klassik Philadelphia roll.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>California</h3><p>California roll.</p>
+<div class="price">7.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>California Premium</h3><p>Premium California roll.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>Ebi Tempura</h3><p>Xırtıldayan krevetka ilə.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>Chicken Roll</h3><p>Chicken roll.</p>
+<div class="price">7.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>Chicken Cheddar</h3><p>Chicken və cheddar pendiri ilə.</p>
+<div class="price">Qiymət üçün yazın</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>Sezar Roll</h3><p>Sezar üslubunda xüsusi roll.</p>
+<div class="price">7.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="classic">
+<h3>Alaska Roll</h3><p>Alaska roll.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="hot">
+<h3>Hot California</h3><p>İsti və xırtıldayan roll.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="hot">
+<h3>Hot Ebi</h3><p>İsti krevetkalı roll.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="hot">
+<h3>Hot Chicken</h3><p>İsti toyuqlu roll.</p>
+<div class="price">9.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="baked">
+<h3>Ebi Baked</h3><p>Krevetkalı, xüsusi souslu baked roll.</p>
+<div class="price">7.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="baked">
+<h3>Krab Baked</h3><p>Krablı, xüsusi souslu baked roll.</p>
+<div class="price">7.99 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card" data-cat="sets">
+<h3>Classic Set</h3>
+<p>4 Philadelphia Roll
+4 California Roll
+4 Ebi Tempura Roll
+4 Chicken Roll</p>
+<div class="price">Qiymət üçün yazın</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Premium Set</h3>
+<p>4 Philadelphia Roll
+4 California Roll
+4 Ebi Tempura Roll
+4 Ebi Hot Roll
+4 Ebi Baked Roll</p>
+<div class="price">Qiymət üçün yazın</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Hot Set</h3>
+<p>4 Hot California
+4 Hot Ebi
+4 Hot Chicken</p>
+<div class="price">14 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Mix Set</h3>
+<p>4 California
+4 Hot California
+4 Hot Ebi
+4 Ebi Baked</p>
+<div class="price">17 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Family Mix</h3>
+<p>8 Philadelphia
+8 California
+8 Chicken Roll
+4 Ebi Hot
+4 California Hot
+4 Crab Baked
+4 Chicken Baked
+1L Coca-Cola</p>
+<div class="price">42 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Big Set</h3>
+<p>8 Chicken Cheddar
+8 Chicken Roll
+8 California
+8 Ebi Baked
+8 Ebi Hot
+8 Kappa Maki
+1L Coca-Cola</p>
+<div class="price">46 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Mega Set</h3>
+<p>8 Chicken Cheddar
+8 California
+8 Kappa Maki
+8 Surimi Maki
+4 Chicken Roll
+4 Ebi Tempura
+4 Chicken Hot
+4 Ebi Hot
+4 Krab Baked
+4 Chicken Baked
+1L Coca-Cola</p>
+<div class="price">50 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+<div class="card set-card" data-cat="sets">
+<h3>Combo Set</h3>
+<p>80 ədəd müxtəlif roll və maki
+2L Coca-Cola</p>
+<div class="price">75 AZN</div>
+<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
+
+</div>
+</main>
+
+<section class="info">
+<h2>NORIYA SUSHI & ROLLS</h2>
+<p>📍 Siyəzən | MAGRO Restoran</p>
+<p>🛵 Çatdırılma mövcuddur</p>
+<p>🥡 Götür-apar xidməti</p>
+<p>📱 Instagram: @noriya_sushi</p>
+<a class="btn" href="https://www.instagram.com/noriya_sushi/">Bizə yaz</a>
+</section>
+
+<footer>
+<p>© 2026 <strong>NORIYA</strong> Sushi & Rolls</p>
+<p>Dadın fərqini hiss et!</p>
+</footer>
+
+<script>
+function showCategory(category,button){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('hidden',category!=='all'&&card.dataset.cat!==category);
+});
+}
+</script>
+</body>
+</html>
