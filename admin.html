@@ -3,320 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NORIYA | Admin Panel</title>
+<title>NORIYA Admin Panel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --bg:#0b0b0d;
-  --panel:#19191d;
-  --gold:#d6b66b;
-  --white:#f5f5f5;
-  --muted:#999;
-  --red:#d62937;
-}
+:root{--bg:#09090b;--panel:#17171b;--gold:#d5b56c;--red:#d72b3a;--text:#fff;--muted:#aaa}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Arial,sans-serif;padding:20px;
-}
-.container{max-width:850px;margin:auto}
-header{text-align:center;padding:25px}
-.logo{font-size:38px;letter-spacing:7px;color:var(--red);font-weight:900}
-header p{color:var(--gold);letter-spacing:3px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial}
+header{text-align:center;padding:30px;background:linear-gradient(#302015,#09090b)}
+.logo{font-size:38px;font-weight:900;letter-spacing:8px;color:var(--red)}
+header p{color:var(--gold);letter-spacing:4px}
+main{max-width:1000px;margin:20px auto;padding:0 14px}
+.card{background:var(--panel);border:1px solid #38383e;border-radius:15px;padding:18px;margin:15px 0}
 h2{color:var(--gold)}
-.card{
-  background:var(--panel);border:1px solid #333;
-  border-radius:15px;padding:20px;margin:15px 0;
-}
-input,textarea,button{
-  width:100%;padding:13px;margin:7px 0;
-  border-radius:8px;border:1px solid #444;
-  background:#101012;color:white;font-size:15px;
-}
-textarea{min-height:190px;font-family:monospace}
-button{
-  background:var(--gold);color:#111;
-  font-weight:bold;border:0;cursor:pointer;
-}
-button.danger{background:#a92330;color:white}
-button.secondary{background:#333;color:white}
-button:disabled{opacity:.5}
-.hidden{display:none}
+input,textarea{width:100%;padding:14px;margin:7px 0 13px;background:#0c0c0e;border:1px solid #444;border-radius:9px;color:white}
+textarea{height:220px;font-family:monospace}
+button{padding:13px 17px;border:0;border-radius:9px;background:var(--gold);font-weight:bold;cursor:pointer}
+.secondary{background:#38383e;color:white}
+.danger{background:#a52b35;color:white}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1}
+.hidden{display:none!important}
 .muted{color:var(--muted);font-size:13px}
-.item{
-  border:1px solid #383838;border-radius:10px;
-  padding:13px;margin:10px 0;overflow-wrap:anywhere;
-}
-.item pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd}
-.actions{display:flex;gap:8px}
-.actions button{flex:1}
-#status{color:var(--gold);margin:12px 0}
+#status,#loginStatus{color:var(--gold);margin-top:12px;overflow-wrap:anywhere}
+.item{padding:15px;background:#101014;border:1px solid #38383e;border-radius:10px;margin:10px 0}
+.item strong{display:block;margin-bottom:8px}
+.item small{display:block;color:#aaa;margin-bottom:12px}
+@media(max-width:600px){.logo{font-size:32px}.card{padding:14px}}
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
-  <div class="logo">NORIYA</div>
-  <p>ADMINISTRATION PANEL</p>
+<div class="logo">NORIYA</div>
+<p>ADMINISTRATION PANEL</p>
 </header>
 
-<div id="login" class="card">
-  <h2>Admin giriş</h2>
-  <input id="email" type="email" placeholder="Admin email">
-  <input id="password" type="password" placeholder="Şifrə">
-  <button onclick="login()">Daxil ol</button>
-  <div id="loginStatus" class="muted"></div>
+<main>
+
+<section id="login" class="card">
+<h2>Admin giriş</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Şifrə">
+<button id="loginBtn" style="width:100%" onclick="login()">Daxil ol</button>
+<div id="loginStatus"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<div class="row">
+<div style="flex:2">
+<h2>İdarəetmə paneli</h2>
+<div id="who" class="muted"></div>
+</div>
+<button class="secondary" onclick="loadItems()">Yenilə</button>
+<button class="danger" onclick="logout()">Çıxış</button>
+</div>
 </div>
 
-<div id="dashboard" class="hidden">
+<div class="card">
+<h2>Məhsul redaktoru</h2>
+<p class="muted">Məhsul əlavə etmək və dəyişmək üçün JSON məlumatlarını redaktə et.</p>
 
-  <div class="card">
-    <h2>İdarəetmə paneli</h2>
-    <p class="muted">NORIYA SUSHI & ROLLS</p>
-    <button onclick="loadItems()">Məhsulları yenilə</button>
-    <button class="secondary" onclick="newItem()">+ Yeni məhsul əlavə et</button>
-    <button class="danger" onclick="logout()">Çıxış</button>
-  </div>
-
-  <div class="card">
-    <h2>Məhsul redaktoru</h2>
-    <p class="muted">
-      Məhsul məlumatlarını JSON formatında daxil et.
-      Yeni məhsul üçün nümunə:
-    </p>
-    <textarea id="editor" spellcheck="false">{
+<textarea id="editor">{
   "name": "California Roll",
   "category": "Classic",
-  "description": "8 ədəd",
+  "description": "8 dilim",
   "price": 7.99,
   "image_url": "",
   "is_available": true
 }</textarea>
-    <button onclick="saveItem()">Yadda saxla</button>
-    <button class="secondary" onclick="newItem()">Təmizlə / Yeni məhsul</button>
-    <div id="status"></div>
-  </div>
 
-  <div class="card">
-    <h2>Menyu məhsulları</h2>
-    <div id="items">Yüklənir...</div>
-  </div>
+<div class="row">
+<button onclick="saveItem()">Yadda saxla</button>
+<button class="secondary" onclick="newItem()">Yeni məhsul</button>
+</div>
+<div id="status"></div>
+</div>
 
+<div class="card">
+<h2>Menyu məhsulları</h2>
+<input id="search" placeholder="Məhsul axtar..." oninput="renderItems()">
+<div id="items" class="muted">Yüklənir...</div>
 </div>
-</div>
+
+</section>
+</main>
 
 <script>
-const SUPABASE_URL =
-"https://cnikninvhvfijbkyjwkw.supabase.co";
+const SUPABASE_URL="https://cnikninvhvfijbkyjwkw.supabase.co";
+const SUPABASE_KEY="sb_publishable_jfvhWo92yi1cM5x8G0X2bw_Wnqv6xqh";
 
-const SUPABASE_KEY =
-"sb_publishable_jfvhWo92yi1cM5x8G0X2bw_Wnqv6xqh";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const TABLE="menu_items";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+let editingId=null;
+let allItems=[];
+
+function el(id){
+return document.getElementById(id);
+}
+
+function status(text){
+el("status").textContent=text;
+}
+
+function loginView(text=""){
+el("login").classList.remove("hidden");
+el("dashboard").classList.add("hidden");
+el("loginStatus").textContent=text;
+}
+
+async function login(){
+
+const email=el("email").value.trim();
+const password=el("password").value;
+
+if(!email||!password){
+el("loginStatus").textContent="Email və şifrəni daxil et.";
+return;
+}
+
+el("loginBtn").disabled=true;
+el("loginStatus").textContent="Yoxlanılır...";
+
+const {error}=await db.auth.signInWithPassword({
+email,password
+});
+
+el("loginBtn").disabled=false;
+
+if(error){
+el("loginStatus").textContent="Giriş xətası: "+error.message;
+return;
+}
+
+await checkAdmin();
+}
+
+async function checkAdmin(){
+
+const {data:{user},error:uerr}=await db.auth.getUser();
+
+if(uerr||!user){
+loginView("Sessiya tapılmadı.");
+return;
+}
+
+const {data,error}=await db
+.from("admin_users")
+.select("user_id")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(error){
+await db.auth.signOut();
+loginView("Admin yoxlama xətası: "+error.message);
+return;
+}
+
+if(!data){
+await db.auth.signOut();
+loginView("Bu hesabın admin icazəsi yoxdur.");
+return;
+}
+
+el("login").classList.add("hidden");
+el("dashboard").classList.remove("hidden");
+el("who").textContent=user.email;
+
+await loadItems();
+}
+
+async function loadItems(){
+
+el("items").textContent="Məhsullar yüklənir...";
+
+const {data,error}=await db
+.from(TABLE)
+.select("*");
+
+if(error){
+el("items").textContent="Xəta: "+error.message;
+return;
+}
+
+allItems=data||[];
+renderItems();
+}
+
+function renderItems(){
+
+const q=el("search").value.toLowerCase();
+const box=el("items");
+
+box.innerHTML="";
+
+const list=allItems.filter(x=>
+JSON.stringify(x).toLowerCase().includes(q)
 );
 
-const TABLE = "menu_items";
-
-let editingId = null;
-
-function message(text) {
-  document.getElementById("status").textContent = text;
+if(!list.length){
+box.textContent="Məhsul tapılmadı.";
+return;
 }
 
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+list.forEach(item=>{
 
-  const result = await db.auth.signInWithPassword({
-    email, password
-  });
+const card=document.createElement("div");
+card.className="item";
 
-  if (result.error) {
-    document.getElementById("loginStatus").textContent =
-      result.error.message;
-    return;
-  }
+const title=document.createElement("strong");
+title.textContent=item.name||"Adsız məhsul";
 
-  await checkAdmin();
+const detail=document.createElement("small");
+detail.textContent=(item.category||"Kateqoriyasız")+" · "+(item.price??"—")+" AZN";
+
+const actions=document.createElement("div");
+actions.className="row";
+
+const edit=document.createElement("button");
+edit.textContent="Redaktə et";
+edit.onclick=()=>editItem(item);
+
+const del=document.createElement("button");
+del.textContent="Sil";
+del.className="danger";
+del.onclick=()=>deleteItem(item.id);
+
+actions.append(edit,del);
+card.append(title,detail,actions);
+box.append(card);
+
+});
 }
 
-async function checkAdmin() {
-  const {data:{user}} = await db.auth.getUser();
+function editItem(item){
 
-  if (!user) return;
+editingId=item.id;
+el("editor").value=JSON.stringify(item,null,2);
 
-  const {data,error} = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
+status("Redaktə edilir: "+item.name);
 
-  if (error || !data) {
-    alert("Bu hesabın admin icazəsi yoxdur.");
-    await db.auth.signOut();
-    return;
-  }
-
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-
-  loadItems();
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function loadItems() {
-  const box = document.getElementById("items");
-  box.textContent = "Yüklənir...";
+function newItem(){
 
-  const {data,error} = await db
-    .from(TABLE)
-    .select("*");
+editingId=null;
 
-  if (error) {
-    box.textContent = "Xəta: " + error.message;
-    return;
-  }
-
-  box.innerHTML = "";
-
-  if (!data.length) {
-    box.textContent = "Hələ məhsul əlavə edilməyib.";
-    return;
-  }
-
-  data.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "item";
-
-    const title = document.createElement("h3");
-    title.textContent = item.name || "Adsız məhsul";
-
-    const details = document.createElement("pre");
-    details.textContent = JSON.stringify(item,null,2);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const edit = document.createElement("button");
-    edit.textContent = "Redaktə et";
-    edit.onclick = () => editItem(item);
-
-    const del = document.createElement("button");
-    del.textContent = "Sil";
-    del.className = "danger";
-    del.onclick = () => deleteItem(item.id);
-
-    actions.append(edit,del);
-    div.append(title,details,actions);
-    box.append(div);
-  });
-}
-
-function editItem(item) {
-  editingId = item.id;
-
-  document.getElementById("editor").value =
-    JSON.stringify(item,null,2);
-
-  message("Redaktə rejimi: " + (item.name || item.id));
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function newItem() {
-  editingId = null;
-
-  document.getElementById("editor").value =
-JSON.stringify({
-  name:"",
-  category:"Maki",
-  description:"",
-  price:0,
-  image_url:"",
-  is_available:true
+el("editor").value=JSON.stringify({
+name:"",
+category:"Maki",
+description:"",
+price:0,
+image_url:"",
+is_available:true
 },null,2);
 
-  message("Yeni məhsul əlavə etmək");
+status("Yeni məhsul əlavə etməyə hazırsan.");
 }
 
-async function saveItem() {
-  let item;
+async function saveItem(){
 
-  try {
-    item = JSON.parse(
-      document.getElementById("editor").value
-    );
-  } catch(e) {
-    message("JSON formatında xəta var.");
-    return;
-  }
+let item;
 
-  if (editingId !== null) {
-    delete item.id;
-
-    const {error} = await db
-      .from(TABLE)
-      .update(item)
-      .eq("id",editingId);
-
-    if (error) {
-      message("Xəta: " + error.message);
-      return;
-    }
-
-    message("Məhsul yeniləndi!");
-  } else {
-    delete item.id;
-
-    const {error} = await db
-      .from(TABLE)
-      .insert(item);
-
-    if (error) {
-      message("Xəta: " + error.message);
-      return;
-    }
-
-    message("Yeni məhsul əlavə edildi!");
-  }
-
-  newItem();
-  await loadItems();
+try{
+item=JSON.parse(el("editor").value);
+}catch(e){
+status("JSON formatında xəta var.");
+return;
 }
 
-async function deleteItem(id) {
-  if (!confirm("Bu məhsulu silmək istəyirsən?")) return;
-
-  const {error} = await db
-    .from(TABLE)
-    .delete()
-    .eq("id",id);
-
-  if (error) {
-    message("Xəta: " + error.message);
-    return;
-  }
-
-  message("Məhsul silindi.");
-  loadItems();
+if(!item||Array.isArray(item)||!item.name){
+status("Məhsulun adı boş ola bilməz.");
+return;
 }
 
-async function logout() {
-  await db.auth.signOut();
+const id=editingId;
 
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("login").classList.remove("hidden");
+delete item.id;
+
+status("Yadda saxlanılır...");
+
+const result=id!==null
+?await db.from(TABLE).update(item).eq("id",id)
+:await db.from(TABLE).insert(item);
+
+if(result.error){
+status("Xəta: "+result.error.message);
+return;
 }
 
-async function init() {
-  const {data:{session}} = await db.auth.getSession();
+status("Məhsul yadda saxlanıldı.");
 
-  if (session) await checkAdmin();
+newItem();
+await loadItems();
 }
 
-init();
+async function deleteItem(id){
+
+if(id===undefined||id===null){
+status("Məhsul ID-si tapılmadı.");
+return;
+}
+
+if(!confirm("Məhsulu silmək istəyirsən?"))return;
+
+const {error}=await db
+.from(TABLE)
+.delete()
+.eq("id",id);
+
+if(error){
+status("Silinmə xətası: "+error.message);
+return;
+}
+
+status("Məhsul silindi.");
+await loadItems();
+}
+
+async function logout(){
+
+await db.auth.signOut();
+el("password").value="";
+loginView("Çıxış edildi.");
+}
+
+db.auth.onAuthStateChange(event=>{
+if(event==="SIGNED_OUT")loginView();
+});
+
+(async()=>{
+const {data:{session}}=await db.auth.getSession();
+if(session)await checkAdmin();
+})();
 </script>
 </body>
 </html>
