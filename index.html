@@ -3,261 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
 <title>NORIYA | Sushi & Rolls</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:#090909;border-bottom:1px solid #922020}
-.logo{font-size:42px;font-weight:900;letter-spacing:7px;color:#e32c35}
-header p{color:#aaa;margin-top:8px;letter-spacing:3px;font-size:12px}
-.hero{text-align:center;padding:55px 15px 40px;background:linear-gradient(140deg,#250909,#101010 65%)}
-.hero h1{font-size:32px;margin-bottom:12px}
-.hero h1 span{color:#ed3039}
-.hero p{color:#bbb;line-height:1.7}
-.btn{display:inline-block;background:#c9212b;color:white;padding:14px 25px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:20px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px 10px}
-nav button{background:#242424;color:white;border:1px solid #444;padding:11px 17px;border-radius:25px;cursor:pointer}
-nav button.active,nav button:hover{background:#c9212b;border-color:#c9212b}
-.container{max-width:1100px;margin:auto;padding:15px}
-.section-title{text-align:center;font-size:25px;margin:30px 0}
-.section-title span{color:#e52b35}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:20px;transition:.2s}
-.card:hover{border-color:#c9212b;transform:translateY(-3px)}
-.card h3{font-size:19px;margin-bottom:10px}
-.card p{color:#aaa;font-size:13px;line-height:1.6;min-height:35px}
-.price{color:#f0444c;font-size:21px;font-weight:bold;margin-top:15px}
-.card a{display:block;text-align:center;background:#c9212b;color:white;text-decoration:none;padding:11px;border-radius:6px;margin-top:15px}
-.set-card{background:linear-gradient(145deg,#292020,#191919);border:1px solid #633030}
-.set-card h3{color:#ff555b}
-.set-card p{white-space:pre-line}
-.info{background:#191919;text-align:center;padding:35px 15px;margin-top:50px;line-height:2}
-.info h2{color:#ed3039;margin-bottom:12px}
-footer{text-align:center;background:#080808;padding:25px;color:#888;font-size:13px}
-footer strong{color:#ed3039}
-.hidden{display:none}
+:root{--bg:#0b0b0d;--panel:#171719;--panel2:#202023;--red:#df2637;--red2:#a91525;--white:#f7f4f2;--muted:#aaa5a5;--line:#303034;--gold:#c9a66b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,100% - 30px);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#0b0b0dee;backdrop-filter:blur(14px);border-bottom:1px solid #29292d}.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:900;letter-spacing:6px;color:var(--red)}.brand small{display:block;color:#aaa;font-size:9px;letter-spacing:4px;text-align:center;margin-top:3px}.cartbtn,.menuBtn{border:1px solid #444;background:#1c1c1f;color:white;border-radius:30px;padding:11px 15px}.cartbtn b{background:var(--red);padding:3px 7px;border-radius:20px;margin-left:5px}
+.hero{padding:54px 18px 38px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#491219 0%,#1b0c0f 36%,#0b0b0d 75%);border-bottom:1px solid #48151c}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;text-transform:uppercase}.hero h1{font-size:clamp(35px,8vw,66px);line-height:1.03;margin:16px 0 12px}.hero h1 span{color:var(--red)}.hero p{color:#c0baba;line-height:1.65;margin:0 auto 23px;max-width:540px}.primary{background:var(--red);border:0;color:white;border-radius:9px;padding:15px 25px;font-weight:800;box-shadow:0 8px 24px #df263733}.subline{margin-top:22px;color:#aaa;font-size:12px;letter-spacing:1px}
+.toolbar{padding:24px 0 12px}.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:white;padding:14px 16px;outline:none}.cats{display:flex;gap:9px;overflow:auto;padding:14px 0 8px;scrollbar-width:none}.cats button{white-space:nowrap;border:1px solid #444;background:#1c1c1f;color:#eee;border-radius:30px;padding:11px 17px}.cats button.active{background:var(--red);border-color:var(--red)}
+.sectionTitle{display:flex;align-items:end;justify-content:space-between;margin:22px 0 15px}.sectionTitle h2{margin:0;font-size:24px}.sectionTitle span{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:30px}.card{background:linear-gradient(160deg,#1d1d20,#131315);border:1px solid #303034;border-radius:15px;overflow:hidden;min-width:0}.photo{aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#57312a,#251719 55%,#151416);display:flex;align-items:center;justify-content:center;position:relative}.photo:after{content:"NORIYA";position:absolute;bottom:9px;right:11px;color:#ffffff55;font-size:9px;letter-spacing:3px}.food{font-size:62px;filter:drop-shadow(0 10px 9px #0008)}.tag{position:absolute;top:10px;left:10px;background:#df2637;color:white;font-size:10px;padding:6px 9px;border-radius:20px}.details{padding:13px}.details h3{margin:0 0 7px;font-size:17px}.desc{color:#aaa;font-size:12px;line-height:1.45;min-height:34px}.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.price{font-size:18px;font-weight:800;color:white}.price small{font-size:10px;color:#aaa;font-weight:400}.add{border:0;border-radius:8px;background:var(--red);color:white;font-weight:800;padding:10px 13px}.empty{padding:35px;text-align:center;color:#aaa;background:var(--panel);border-radius:12px}
+.info{margin:20px 0 30px;padding:25px;border:1px solid var(--line);border-radius:15px;background:#141416;text-align:center}.info h2{margin:0 0 12px}.info p{color:#aaa;margin:8px}.footer{text-align:center;color:#777;font-size:11px;padding:18px 0 35px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:40;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.drawer{width:min(620px,100%);max-height:90vh;overflow:auto;background:#171719;border:1px solid #444;border-radius:20px 20px 0 0;padding:20px}.drawerHead{display:flex;justify-content:space-between;align-items:center}.drawerHead h2{margin:0}.close{border:0;background:#333;color:white;border-radius:50%;width:35px;height:35px}.cartrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:13px 0}.cartrow small{display:block;color:#aaa;margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#333;border:0;color:white;border-radius:7px;width:27px;height:27px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:18px 0}.field{margin:12px 0}.field label{display:block;color:#bbb;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;background:#242427;border:1px solid #444;border-radius:8px;color:white}.field textarea{min-height:65px;resize:vertical}.send{width:100%;padding:15px;border:0;border-radius:9px;background:#20b85a;color:#fff;font-weight:800}.hint{font-size:11px;color:#999;line-height:1.5;margin-top:9px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.details{padding:10px}.details h3{font-size:15px}.desc{font-size:11px}.add{padding:9px 10px}.price{font-size:16px}.hero{padding-top:42px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.food{font-size:48px}.brand{font-size:22px;letter-spacing:4px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">NORIYA</div>
-<p>SUSHI & ROLLS</p>
-</header>
-
-<section class="hero">
-<h1>Dadın <span>ünvanı</span></h1>
-<p>Hər tikədə xüsusi dad.<br>Sevgi ilə hazırlanmış sushi və rollar.</p>
-<a class="btn" href="https://www.instagram.com/noriya_sushi/" target="_blank">SİFARİŞ ET</a>
-</section>
-
-<nav>
-<button class="active" onclick="showCategory('all',this)">Hamısı</button>
-<button onclick="showCategory('maki',this)">Maki</button>
-<button onclick="showCategory('classic',this)">Classic</button>
-<button onclick="showCategory('hot',this)">Hot</button>
-<button onclick="showCategory('baked',this)">Baked</button>
-<button onclick="showCategory('sets',this)">Setlər</button>
-</nav>
-
-<main class="container">
-<h2 class="section-title">NORİYA <span>MENYU</span></h2>
-<div class="grid" id="menu">
-
-<div class="card" data-cat="maki">
-<h3>Kappa Maki</h3><p>Xiyar ilə hazırlanmış maki.</p>
-<div class="price">4.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="maki">
-<h3>Avocado Maki</h3><p>Avokado ilə hazırlanmış maki.</p>
-<div class="price">4.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="maki">
-<h3>Cheese Maki</h3><p>Krem pendir ilə hazırlanmış maki.</p>
-<div class="price">4.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="maki">
-<h3>Surimi Maki</h3><p>Surimi ilə hazırlanmış maki.</p>
-<div class="price">4.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>Philadelphia</h3><p>Klassik Philadelphia roll.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>California</h3><p>California roll.</p>
-<div class="price">7.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>California Premium</h3><p>Premium California roll.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>Ebi Tempura</h3><p>Xırtıldayan krevetka ilə.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>Chicken Roll</h3><p>Chicken roll.</p>
-<div class="price">7.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>Chicken Cheddar</h3><p>Chicken və cheddar pendiri ilə.</p>
-<div class="price">Qiymət üçün yazın</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>Sezar Roll</h3><p>Sezar üslubunda xüsusi roll.</p>
-<div class="price">7.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="classic">
-<h3>Alaska Roll</h3><p>Alaska roll.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="hot">
-<h3>Hot California</h3><p>İsti və xırtıldayan roll.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="hot">
-<h3>Hot Ebi</h3><p>İsti krevetkalı roll.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="hot">
-<h3>Hot Chicken</h3><p>İsti toyuqlu roll.</p>
-<div class="price">9.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="baked">
-<h3>Ebi Baked</h3><p>Krevetkalı, xüsusi souslu baked roll.</p>
-<div class="price">7.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="baked">
-<h3>Krab Baked</h3><p>Krablı, xüsusi souslu baked roll.</p>
-<div class="price">7.99 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card" data-cat="sets">
-<h3>Classic Set</h3>
-<p>4 Philadelphia Roll
-4 California Roll
-4 Ebi Tempura Roll
-4 Chicken Roll</p>
-<div class="price">Qiymət üçün yazın</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Premium Set</h3>
-<p>4 Philadelphia Roll
-4 California Roll
-4 Ebi Tempura Roll
-4 Ebi Hot Roll
-4 Ebi Baked Roll</p>
-<div class="price">Qiymət üçün yazın</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Hot Set</h3>
-<p>4 Hot California
-4 Hot Ebi
-4 Hot Chicken</p>
-<div class="price">14 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Mix Set</h3>
-<p>4 California
-4 Hot California
-4 Hot Ebi
-4 Ebi Baked</p>
-<div class="price">17 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Family Mix</h3>
-<p>8 Philadelphia
-8 California
-8 Chicken Roll
-4 Ebi Hot
-4 California Hot
-4 Crab Baked
-4 Chicken Baked
-1L Coca-Cola</p>
-<div class="price">42 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Big Set</h3>
-<p>8 Chicken Cheddar
-8 Chicken Roll
-8 California
-8 Ebi Baked
-8 Ebi Hot
-8 Kappa Maki
-1L Coca-Cola</p>
-<div class="price">46 AZN</div>
-<a href="https://www.instagram.com/noriya_sushi/">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Mega Set</h3>
-<p>8 Chicken Cheddar
-8 California
-8 Kappa Maki
-8 Surimi Maki
-4 Chicken Roll
-4 Ebi Tempura
-4 Chicken Hot
-4 Ebi Hot
-4 Krab Baked
-4 Chicken Baked
-1L Coca-Cola</p>
-<div class="price">50 AZN</div>
-<a href="https://wa.me/994503722162?text=Salam%2C%20Noriya">Sifariş et</a></div>
-
-<div class="card set-card" data-cat="sets">
-<h3>Combo Set</h3>
-<p>80 ədəd müxtəlif roll və maki
-2L Coca-Cola</p>
-<div class="price">75 AZN</div>
-<a href="https://wa.me/994503722162?text=Salam%2C%20Noriya">Sifariş et</a></div>
-
-</div>
-</main>
-
-<section class="info">
-<h2>NORIYA SUSHI & ROLLS</h2>
-<p>📍 Siyəzən | MAGRO Restoran</p>
-<p>🛵 Çatdırılma mövcuddur</p>
-<p>🥡 Götür-apar xidməti</p>
-<p>📱 Instagram: @noriya_sushi</p>
-<a class="btn" href="https://wa.me/994503722162?text=Salam%2C%20Noriya">Bizə yaz</a>
-</section>
-
-<footer>
-<p>© 2026 <strong>NORIYA</strong> Sushi & Rolls</p>
-<p>Dadın fərqini hiss et!</p>
-</footer>
-
+<header><div class="wrap top"><div class="brand">NORIYA<small>SUSHI & ROLLS</small></div><button class="cartbtn" onclick="openCart()">Səbət <b id="cartCount">0</b></button></div></header>
+<section class="hero"><div class="eyebrow">Siyəzən · MAGRO Restoran</div><h1>DADIN <span>ÜNVANI</span></h1><p>Hər tikədə xüsusi dad. Sevg ilə hazırlanmış sushi və rollar.</p><button class="primary" onclick="document.getElementById('menu').scrollIntoView()">MENYUYA KEÇ</button><div class="subline">ÇATDIRILMA · GÖTÜR-APAR</div></section>
+<main class="wrap" id="menu"><div class="toolbar"><input class="search" id="search" placeholder="Menyuda axtar..." oninput="render()"><div class="cats" id="cats"></div></div><div class="sectionTitle"><h2 id="heading">Bütün menyu</h2><span id="resultCount"></span></div><div class="grid" id="products"></div><section class="info"><h2>NORIYA SUSHI & ROLLS</h2><p>📍 Siyəzən | MAGRO Restoran</p><p>🛵 Çatdırılma mövcuddur</p><p>🥡 Götür-apar xidməti</p><p>📱 Instagram: @noriya_sushi</p></section></main>
+<div class="footer">© NORIYA Sushi & Rolls</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerHead"><h2>Səbətiniz</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Cəmi</span><span id="total">0.00 AZN</span></div><div class="field"><label>Adınız</label><input id="customer" placeholder="Ad və soyad"></div><div class="field"><label>Telefon</label><input id="phone" type="tel" placeholder="050 000 00 00"></div><div class="field"><label>Sifariş növü</label><select id="delivery"><option value="Çatdırılma">Çatdırılma</option><option value="Götür-apar">Götür-apar</option></select></div><div class="field"><label>Ünvan (çatdırılma üçün)</label><input id="address" placeholder="Ünvanınızı qeyd edin"></div><div class="field"><label>Qeyd</label><textarea id="note" placeholder="Əlavə istəyiniz varsa yazın"></textarea></div><button class="send" onclick="sendOrder()">WhatsApp ilə sifariş et</button><div class="hint">Sifariş məlumatları WhatsApp-a göndəriləcək. Sifarişiniz restoran tərəfindən təsdiqlənəcək.</div></div></div>
 <script>
-function showCategory(category,button){
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-document.querySelectorAll('.card').forEach(card=>{
-card.classList.toggle('hidden',category!=='all'&&card.dataset.cat!==category);
-});
-}
+const WA='994503722162';
+const categories=['Hamısı','Maki','Classic','Hot','Baked','Sushi Ballar','Burgerlər','Onigirilər','Nigirilər','Setlər'];
+const products=[
+{name:'Kappa Maki',cat:'Maki',price:4.99,desc:'Xiyar ilə hazırlanmış maki.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Avocado Maki',cat:'Maki',price:4.99,desc:'Avokado ilə hazırlanmış maki.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Cheese Maki',cat:'Maki',price:4.99,desc:'Krem pendir ilə hazırlanmış maki.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Surimi Maki',cat:'Maki',price:4.99,desc:'Surimi ilə hazırlanmış maki.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Philadelphia',cat:'Classic',price:9.99,desc:'Klassik Philadelphia roll.',pieces:'8 dilim',emoji:'🍣'},
+{name:'California',cat:'Classic',price:7.99,desc:'California roll.',pieces:'8 dilim',emoji:'🍣'},
+{name:'California Premium',cat:'Classic',price:9.99,desc:'California Premium roll.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Ebi Tempura',cat:'Classic',price:9.99,desc:'Tempura krevetka ilə roll.',pieces:'8 dilim',emoji:'🍤'},
+{name:'Chicken Roll',cat:'Classic',price:7.99,desc:'Toyuq ilə hazırlanmış roll.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Sezar Roll',cat:'Classic',price:7.99,desc:'Sezar roll.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Alaska Roll',cat:'Classic',price:9.99,desc:'Alaska roll.',pieces:'8 dilim',emoji:'🍣'},
+{name:'Hot California',cat:'Hot',price:9.99,desc:'İsti California roll.',pieces:'8 dilim',emoji:'🔥'},
+{name:'Hot Ebi',cat:'Hot',price:9.99,desc:'İsti krevetkalı roll.',pieces:'8 dilim',emoji:'🔥'},
+{name:'Hot Chicken',cat:'Hot',price:9.99,desc:'İsti toyuqlu roll.',pieces:'8 dilim',emoji:'🔥'},
+{name:'Ebi Baked',cat:'Baked',price:7.99,desc:'Sobada bişirilmiş krevetkalı roll.',pieces:'8 dilim',emoji:'♨️'},
+{name:'Krab Baked',cat:'Baked',price:7.99,desc:'Sobada bişirilmiş krablı roll.',pieces:'8 dilim',emoji:'♨️'},
+{name:'Big Set',cat:'Setlər',price:46,desc:'Chicken Cheddar, Chicken, California, Ebi Baked, Ebi Hot və Kappa Maki.',pieces:'48 roll + 1L Coca-Cola',emoji:'🍱'},
+{name:'Mega Set',cat:'Setlər',price:50,desc:'Müxtəlif classic, hot, baked roll və makilər.',pieces:'56 roll + 1L Coca-Cola',emoji:'🍱'},
+{name:'Family Mix',cat:'Setlər',price
+:42,desc:'Philadelphia, California, Chicken, Hot California, Crab Baked və Chicken Baked.',pieces:'40 roll + 1L Coca-Cola',emoji:'🍱'},
+{name:'Hot Set',cat:'Setlər',price:14,desc:'Hot California, Hot Ebi və Hot Chicken.',pieces:'12 roll',emoji:'🍱'},
+{name:'Mix Set',cat:'Setlər',price:17,desc:'California, Hot California, Hot Ebi və Ebi Baked.',pieces:'16 roll',emoji:'🍱'},
+{name:'Combo Set',cat:'Setlər',price:75,desc:'80 ədəd müxtəlif roll və maki.',pieces:'80 roll + 2L Coca-Cola',emoji:'🍱'}
+];
+let active='Hamısı',cart={};
+function makeCats(){document.getElementById('cats').innerHTML=categories.map(c=>`<button class="${c===active?'active':''}" onclick="active='${c}';makeCats();render()">${c}</button>`).join('')}
+function render(){const q=document.getElementById('search').value.toLowerCase();const list=products.filter(p=>(active==='Hamısı'||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));document.getElementById('heading').textContent=active==='Hamısı'?'Bütün menyu':active;document.getElementById('resultCount').textContent=list.length+' məhsul';document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo"><span class="tag">${p.pieces}</span><div class="food">${p.emoji}</div></div><div class="details"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="bottom"><div class="price">${p.price.toFixed(2)} <small>AZN</small></div><button class="add" onclick="add('${p.name}')">+ Əlavə et</button></div></div></article>`).join(''):'<div class="empty">Bu bölmədə hələ məhsul yoxdur.</div>'}
+function add(name){cart[name]=(cart[name]||0)+1;updateCount()}
+function updateCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById('overlay').classList.add('show');drawCart()}function closeCart(){document.getElementById('overlay').classList.remove('show')}
+function drawCart(){const rows=Object.entries(cart).filter(([n,q])=>q>0);let total=0;document.getElementById('cartItems').innerHTML=rows.length?rows.map(([n,q])=>{const p=products.find(x=>x.name===n);total+=p.price*q;return `<div class="cartrow"><div><b>${n}</b><small>${p.price.toFixed(2)} AZN / ədəd</small></div><div class="qty"><button onclick="change('${n}',-1)">−</button><b>${q}</b><button onclick="change('${n}',1)">+</button></div></div>`}).join(''):'<div class="empty">Səbət boşdur. Menyudan məhsul əlavə edin.</div>';document.getElementById('total').textContent=total.toFixed(2)+' AZN'}
+function change(n,d){cart[n]=(cart[n]||0)+d;if(cart[n]<=0)delete cart[n];updateCount();drawCart()}
+function sendOrder(){const rows=Object.entries(cart).filter(([n,q])=>q>0);if(!rows.length){alert('Səbət boşdur.');return}const name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),type=document.getElementById('delivery').value,address=document.getElementById('address').value.trim(),note=document.getElementById('note').value.trim();if(!name||!phone){alert('Zəhmət olmasa adınızı və telefon nömrənizi yazın.');return}if(type==='Çatdırılma'&&!address){alert('Çatdırılma ünvanını qeyd edin.');return}let total=0;let lines=rows.map(([n,q])=>{const p=products.find(x=>x.name===n);total+=p.price*q;return `${n} — ${q} x ${p.price.toFixed(2)} AZN`});const msg=`Salam, Noriya! Sifariş vermək istəyirəm.%0A%0A${encodeURIComponent(lines.join('\n'))}%0A%0ACəmi: ${total.toFixed(2)} AZN%0AAd: ${encodeURIComponent(name)}%0ATelefon: ${encodeURIComponent(phone)}%0ASifariş növü: ${encodeURIComponent(type)}%0AÜnvan: ${encodeURIComponent(address||'Özüm götürəcəyəm')}%0AQeyd: ${encodeURIComponent(note||'Yoxdur')}`;window.open(`https://wa.me/${WA}?text=${msg}`,'_blank')}
+makeCats();render();
 </script>
 </body>
 </html>
