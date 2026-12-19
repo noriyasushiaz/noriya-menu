@@ -3,341 +3,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NORIYA Admin Panel</title>
+<title>NORIYA Management</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#09090b;--panel:#17171b;--gold:#d5b56c;--red:#d72b3a;--text:#fff;--muted:#aaa}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial}
-header{text-align:center;padding:30px;background:linear-gradient(#302015,#09090b)}
-.logo{font-size:38px;font-weight:900;letter-spacing:8px;color:var(--red)}
-header p{color:var(--gold);letter-spacing:4px}
-main{max-width:1000px;margin:20px auto;padding:0 14px}
-.card{background:var(--panel);border:1px solid #38383e;border-radius:15px;padding:18px;margin:15px 0}
-h2{color:var(--gold)}
-input,textarea{width:100%;padding:14px;margin:7px 0 13px;background:#0c0c0e;border:1px solid #444;border-radius:9px;color:white}
-textarea{height:220px;font-family:monospace}
-button{padding:13px 17px;border:0;border-radius:9px;background:var(--gold);font-weight:bold;cursor:pointer}
-.secondary{background:#38383e;color:white}
+body{margin:0;background:#0b0b0d;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#151519;border-bottom:1px solid #38383e;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;letter-spacing:5px;color:#e52b39}
+.logo small{display:block;font-size:10px;color:#d5b56c;letter-spacing:3px}
+main{max-width:1100px;margin:auto;padding:14px}
+.card{background:#19191f;border:1px solid #38383e;border-radius:14px;padding:16px;margin:14px 0}
+h2{color:#d5b56c;margin-top:0}
+input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;background:#0d0d10;border:1px solid #555;border-radius:9px;color:white}
+button{border:0;border-radius:9px;padding:12px 15px;background:#d5b56c;color:#17120a;font-weight:bold;cursor:pointer}
+.red{background:#df2637;color:white}
+.grey{background:#444;color:white}
 .danger{background:#a52b35;color:white}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1}
 .hidden{display:none!important}
-.muted{color:var(--muted);font-size:13px}
-#status,#loginStatus{color:var(--gold);margin-top:12px;overflow-wrap:anywhere}
-.item{padding:15px;background:#101014;border:1px solid #38383e;border-radius:10px;margin:10px 0}
-.item strong{display:block;margin-bottom:8px}
-.item small{display:block;color:#aaa;margin-bottom:12px}
-@media(max-width:600px){.logo{font-size:32px}.card{padding:14px}}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{background:#25252c;padding:15px;border-radius:12px}
+.metric small{color:#aaa}
+.metric b{display:block;color:#d5b56c;font-size:23px;margin-top:8px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:8px 0}
+.tabs button{white-space:nowrap;background:#333;color:white}
+.tabs button.active{background:#df2637}
+.page{display:none}
+.page.active{display:block}
+.item{background:#111115;border:1px solid #38383e;padding:13px;border-radius:10px;margin:9px 0}
+.item small{color:#aaa}
+.status{color:#d5b56c;margin-top:10px;white-space:pre-wrap}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">NORIYA</div>
-<p>ADMINISTRATION PANEL</p>
+  <div class="logo">NORIYA<small>MANAGEMENT</small></div>
+  <div id="userLabel"></div>
 </header>
 
 <main>
 
-<section id="login" class="card">
-<h2>Admin giriş</h2>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Şifrə">
-<button id="loginBtn" style="width:100%" onclick="login()">Daxil ol</button>
-<div id="loginStatus"></div>
+<section id="login" class="card" style="max-width:430px;margin:50px auto">
+  <h2>Admin giriş</h2>
+  <label>Email</label>
+  <input id="email" type="email" value="noriyasushi.az@gmail.com">
+  <label>Şifrə</label>
+  <input id="password" type="password" placeholder="Admin şifrəsi">
+  <button id="loginBtn" class="red" style="width:100%">Daxil ol</button>
+  <div id="loginMsg" class="status"></div>
 </section>
 
 <section id="dashboard" class="hidden">
 
-<div class="card">
-<div class="row">
-<div style="flex:2">
-<h2>İdarəetmə paneli</h2>
-<div id="who" class="muted"></div>
-</div>
-<button class="secondary" onclick="loadItems()">Yenilə</button>
-<button class="danger" onclick="logout()">Çıxış</button>
-</div>
+<div class="card row">
+  <div>
+    <h2 style="margin:0">İdarə paneli</h2>
+    <small>Siyəzən · MAGRO Restoran</small>
+  </div>
+  <button id="refreshBtn" class="grey">Yenilə</button>
+  <button id="logoutBtn" class="danger">Çıxış</button>
 </div>
 
-<div class="card">
-<h2>Məhsul redaktoru</h2>
-<p class="muted">Məhsul əlavə etmək və dəyişmək üçün JSON məlumatlarını redaktə et.</p>
-
-<textarea id="editor">{
-  "name": "California Roll",
-  "category": "Classic",
-  "description": "8 dilim",
-  "price": 7.99,
-  "image_url": "",
-  "is_available": true
-}</textarea>
-
-<div class="row">
-<button onclick="saveItem()">Yadda saxla</button>
-<button class="secondary" onclick="newItem()">Yeni məhsul</button>
-</div>
-<div id="status"></div>
+<div class="grid">
+  <div class="metric"><small>Bugünkü sifarişlər</small><b id="todayOrders">0</b></div>
+  <div class="metric"><small>Gündəlik satış</small><b id="todaySales">0.00 AZN</b></div>
+  <div class="metric"><small>Gündəlik xərclər</small><b id="todayExpenses">0.00 AZN</b></div>
+  <div class="metric"><small>Satış − xərc</small><b id="todayNet">0.00 AZN</b></div>
 </div>
 
-<div class="card">
-<h2>Menyu məhsulları</h2>
-<input id="search" placeholder="Məhsul axtar..." oninput="renderItems()">
-<div id="items" class="muted">Yüklənir...</div>
-</div>
+<nav class="tabs">
+  <button class="active" data-page="home">İcmal</button>
+  <button data-page="orders">Sifarişlər</button>
+  <button data-page="menu">Menyu</button>
+  <button data-page="stock">Anbar</button>
+  <button data-page="expenses">Xərclər</button>
+</nav>
+
+<section id="home" class="page active">
+  <div class="card">
+    <h2>Son sifarişlər</h2>
+    <div id="recentOrders">Yüklənir...</div>
+  </div>
+  <div class="card">
+    <h2>Anbar xəbərdarlığı</h2>
+    <div id="stockWarnings"></div>
+  </div>
+</section>
+
+<section id="orders" class="page">
+  <div class="card">
+    <h2>Sifarişlər</h2>
+    <div class="row">
+      <select id="orderFilter">
+        <option value="">Bütün sifarişlər</option>
+        <option>Yeni</option>
+        <option>Hazırlanır</option>
+        <option>Hazırdır</option>
+        <option>Çatdırılıb</option>
+        <option>Ləğv edilib</option>
+      </select>
+      <button id="reloadOrders" class="grey">Yenilə</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Yeni sifariş</h2>
+    <label>Müştərinin adı</label>
+    <input id="customerName" placeholder="Ad soyad">
+    <label>Telefon</label>
+    <input id="customerPhone" placeholder="Telefon nömrəsi">
+    <label>Sifariş növü</label>
+    <select id="orderType">
+      <option>Çatdırılma</option>
+      <option>Götür-apar</option>
+      <option>Masa</option>
+    </select>
+    <label>Ünvan / masa</label>
+    <input id="orderAddress" placeholder="Ünvan və ya masa">
+    <label>Sifarişin tərkibi</label>
+    <textarea id="orderItems" placeholder="Məs: 2 California, 1 Hot Ebi"></textarea>
+    <label>Məbləğ (AZN)</label>
+    <input id="orderTotal" type="number" step="0.01" placeholder="0.00">
+    <button id="addOrder" class="red">Sifarişi yadda saxla</button>
+    <div id="orderMsg" class="status"></div>
+  </div>
+</section>
+
+<section id="menu" class="page">
+  <div class="card">
+    <h2>Məhsul əlavə et</h2>
+    <input id="productId" type="hidden">
+
+    <label>Məhsulun adı</label>
+    <input id="productName" placeholder="Məs: California Roll">
+
+    <label>Kateqoriya</label>
+    <select id="productCategory">
+      <option>Maki</option>
+      <option>Classic</option>
+      <option>Hot</option>
+      <option>Baked</option>
+      <option>Sushi Ballar</option>
+      <option>Burgerlər</option>
+      <option>Onigirilər</option>
+      <option>Nigirilər</option>
+      <option>Setlər</option>
+    </select>
+
+    <label>Qiymət (AZN)</label>
+    <input id="productPrice" type="number" step="0.01" placeholder="7.99">
+
+    <label>Tərkibi və dilim sayı</label>
+    <textarea id="productDescription" placeholder="Məs: 8 dilim, içində..."></textarea>
+
+    <label>Şəkil linki (istəyə bağlı)</label>
+    <input id="productImage" placeholder="https://...">
+
+    <div class="row">
+      <button id="saveProduct" class="red">Məhsulu yadda saxla</button>
+      <button id="clearProduct" class="grey">Təmizlə</button>
+    </div>
+    <div id="productMsg" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Menyu məhsulları</h2>
+    <input id="productSearch" placeholder="Məhsul axtar...">
+    <div id="productList"></div>
+  </div>
+</section>
+
+<section id="stock" class="page">
+  <div class="card">
+    <h2>Anbara məhsul əlavə et</h2>
+    <label>Ərzağın adı</label>
+    <input id="stockName" placeholder="Məs: Sushi düyüsü">
+
+    <div class="row">
+      <div>
+        <label>Miqdar</label>
+        <input id="stockQuantity" type="number" step="0.001">
+      </div>
+      <div>
+        <label>Ölçü vahidi</label>
+        <select id="stockUnit">
+          <option>kq</option>
+          <option>qram</option>
+          <option>litr</option>
+          <option>ədəd</option>
+          <option>paket</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Minimum qalıq</label>
+        <input id="stockMinimum" type="number" step="0.001">
+      </div>
+      <div>
+        <label>Vahid maya dəyəri (AZN)</label>
+        <input id="stockCost" type="number" step="0.01">
+      </div>
+    </div>
+
+    <button id="addStock" class="red">Anbara əlavə et</button>
+    <div id="stockMsg" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Anbar qalığı</h2>
+    <div id="stockList"></div>
+  </div>
+</section>
+
+<section id="expenses" class="page">
+  <div class="card">
+    <h2>Gündəlik xərc əlavə et</h2>
+    <label>Xərcin adı</label>
+    <input id="expenseTitle" placeholder="Məs: Düyü alışı">
+
+    <label>Məbləğ (AZN)</label>
+    <input id="expenseAmount" type="number" step="0.01">
+
+    <label>Kateqoriya</label>
+    <select id="expenseCategory">
+      <option>Ərzaq</option>
+      <option>İcarə</option>
+      <option>Əməkhaqqı</option>
+      <option>Çatdırılma</option>
+      <option>Kommunal</option>
+      <option>Digər</option>
+    </select>
+
+    <label>Qeyd</label>
+    <input id="expenseNote" placeholder="İstəyə bağlı">
+
+    <button id="addExpense" class="red">Xərci yadda saxla</button>
+    <div id="expenseMsg" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Son xərclər</h2>
+    <div id="expenseList"></div>
+  </div>
+</section>
 
 </section>
 </main>
 
 <script>
-const SUPABASE_URL="https://cnikninvhvfijbkyjwkw.supabase.co";
-const SUPABASE_KEY="sb_publishable_jfvhWo92yi1cM5x8G0X2bw_Wnqv6xqh";
+const URL="https://cnikninvhvfijbkyjwkw.supabase.co";
+const KEY="sb_publishable_jfvhWo92yi1cM5x8G0X2bw_Wnqv6xqh";
+const db=window.supabase.createClient(URL,KEY);
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const TABLE="menu_items";
+const $=id=>document.getElementById(id);
+let products=[],orders=[],expenses=[],stocks=[];
 
-let editingId=null;
-let allItems=[];
-
-function el(id){
-return document.getElementById(id);
+function message(id,text){$(id).textContent=text}
+function money(n){return (Number(n)||0).toFixed(2)+" AZN"}
+function dateToday(){return new Date().toLocaleDateString("en-CA")}
+function safe(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function status(text){
-el("status").textContent=text;
+function openPage(id){
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
+  document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
 }
-
-function loginView(text=""){
-el("login").classList.remove("hidden");
-el("dashboard").classList.add("hidden");
-el("loginStatus").textContent=text;
-}
+document.querySelectorAll("[data-page]").forEach(b=>{
+  b.onclick=()=>openPage(b.dataset.page);
+});
 
 async function login(){
-
-const email=el("email").value.trim();
-const password=el("password").value;
-
-if(!email||!password){
-el("loginStatus").textContent="Email və şifrəni daxil et.";
-return;
+  message("loginMsg","Yoxlanılır...");
+  $("loginBtn").disabled=true;
+  try{
+    const {error}=await db.auth.signInWithPassword({
+      email:$("email").value.trim(),
+      password:$("password").value
+    });
+    if(error)throw error;
+    await checkAdmin();
+  }catch(e){
+    message("loginMsg","Giriş xətası: "+e.message);
+  }
+  $("loginBtn").disabled=false;
 }
-
-el("loginBtn").disabled=true;
-el("loginStatus").textContent="Yoxlanılır...";
-
-const {error}=await db.auth.signInWithPassword({
-email,password
-});
-
-el("loginBtn").disabled=false;
-
-if(error){
-el("loginStatus").textContent="Giriş xətası: "+error.message;
-return;
-}
-
-await checkAdmin();
-}
+$("loginBtn").onclick=login;
 
 async function checkAdmin(){
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError||!user)throw Error("Hesab tapılmadı.");
 
-const {data:{user},error:uerr}=await db.auth.getUser();
+  const {data,error}=await db.from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
 
-if(uerr||!user){
-loginView("Sessiya tapılmadı.");
-return;
+  if(error)throw error;
+  if(!data)throw Error("Bu hesab admin siyahısında yoxdur.");
+
+  $("userLabel").textContent=user.email;
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  await refreshAll();
 }
 
-const {data,error}=await db
-.from("admin_users")
-.select("user_id")
-.eq("user_id",user.id)
-.maybeSingle();
+$("logoutBtn").onclick=async()=>{
+  await db.auth.signOut();
+  $("dashboard").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("password").value="";
+};
 
-if(error){
-await db.auth.signOut();
-loginView("Admin yoxlama xətası: "+error.message);
-return;
+async function readTable(table,orderColumn){
+  let q=db.from(table).select("*");
+  if(orderColumn)q=q.order(orderColumn,{ascending:false});
+  const {data,error}=await q.limit(300);
+  if(error)throw error;
+  return data||[];
 }
 
-if(!data){
-await db.auth.signOut();
-loginView("Bu hesabın admin icazəsi yoxdur.");
-return;
+async function refreshAll(){
+  try{
+    products=await readTable("menu_items","id");
+    orders=await readTable("orders","created_at");
+    expenses=await readTable("expenses","created_at");
+    stocks=await readTable("inventory_items","id");
+    renderAll();
+  }catch(e){
+    alert("Məlumat yüklənmədi: "+e.message);
+  }
+}
+$("refreshBtn").onclick=refreshAll;
+$("reloadOrders").onclick=refreshAll;
+
+function renderAll(){
+  const day=dateToday();
+  const todayOrders=orders.filter(o=>
+    (o.created_at||"").slice(0,10)===day &&
+    !["Ləğv edilib","cancelled"].includes(o.status)
+  );
+  const sales=todayOrders.reduce((s,o)=>s+Number(o.total||0),0);
+  const dailyExpenses=expenses.filter(e=>
+    (e.expense_date||e.created_at||"").slice(0,10)===day
+  ).reduce((s,e)=>s+Number(e.amount||0),0);
+
+  $("todayOrders").textContent=todayOrders.length;
+  $("todaySales").textContent=money(sales);
+  $("todayExpenses").textContent=money(dailyExpenses);
+  $("todayNet").textContent=money(sales-dailyExpenses);
+
+  $("recentOrders").innerHTML=orders.slice(0,5).map(orderCard).join("")||"Hələ sifariş yoxdur.";
+  $("ordersList").innerHTML=orders
+    .filter(o=>!$("orderFilter").value||o.status===$("orderFilter").value)
+    .map(orderCard).join("")||"Sifariş tapılmadı.";
+
+  $("productList").innerHTML=products.map(p=>`
+    <div class="item">
+      <b>${safe(p.name)}</b><br>
+      <small>${safe(p.category)} · ${money(p.price)}</small>
+      <div class="row" style="margin-top:10px">
+        <button class="grey" onclick="editProduct(${p.id})">Dəyiş</button>
+        <button class="danger" onclick="deleteProduct(${p.id})">Sil</button>
+      </div>
+    </div>`).join("")||"Menyu boşdur.";
+
+  $("stockList").innerHTML=stocks.map(s=>`
+    <div class="item">
+      <b>${safe(s.name)}</b><br>
+      <small>${s.quantity} ${safe(s.unit)} · Minimum: ${s.min_quantity}</small>
+      <div class="row" style="margin-top:10px">
+        <button class="grey" onclick="adjustStock(${s.id},1)">+ Əlavə et</button>
+        <button class="danger" onclick="adjustStock(${s.id},-1)">− Çıx</button>
+      </div>
+    </div>`).join("")||"Anbar boşdur.";
+
+  $("stockWarnings").innerHTML=stocks.filter(s=>
+    Number(s.quantity)<=Number(s.min_quantity||0)
+  ).map(s=>`<div class="item">${safe(s.name)} — ${s.quantity} ${safe(s.unit)} qalıb</div>`).join("")||"Anbar qalığı normaldır.";
+
+  $("expenseList").innerHTML=expenses.slice(0,25).map(e=>`
+    <div class="item">
+      <b>${safe(e.title)}</b><br>
+      <small>${safe(e.category)} · ${safe(e.expense_date||"")}</small><br>
+      ${money(e.amount)}
+    </div>`).join("")||"Xərc yoxdur.";
 }
 
-el("login").classList.add("hidden");
-el("dashboard").classList.remove("hidden");
-el("who").textContent=user.email;
-
-await loadItems();
+function orderCard(o){
+  return `<div class="item">
+    <b>#${o.id} · ${safe(o.customer_name||"Müştəri")}</b>
+    <b style="float:right">${money(o.total)}</b><br>
+    <small>${safe(o.order_type)} · ${safe(o.phone)} · ${safe(o.created_at||"")}</small>
+    <p>${safe(o.items)}</p>
+    <div class="row">
+      <select id="status${o.id}">
+        ${["Yeni","Hazırlanır","Hazırdır","Çatdırılıb","Ləğv edilib"].map(s=>
+          `<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+      </select>
+      <button class="grey" onclick="saveStatus(${o.id})">Statusu saxla</button>
+    </div>
+  </div>`;
 }
 
-async function loadItems(){
+window.saveStatus=async id=>{
+  const {error}=await db.from("orders")
+    .update({status:$("status"+id).value}).eq("id",id);
+  if(error)alert(error.message);
+  else await refreshAll();
+};
 
-el("items").textContent="Məhsullar yüklənir...";
+$("orderFilter").onchange=renderAll;
 
-const {data,error}=await db
-.from(TABLE)
-.select("*");
+$("addOrder").onclick=async()=>{
+  const data={
+    customer_name:$("customerName").value.trim(),
+    phone:$("customerPhone").value.trim(),
+    order_type:$("orderType").value,
+    address:$("orderAddress").value.trim(),
+    items:$("orderItems").value.trim(),
+    total:Number($("orderTotal").value||0),
+    status:"Yeni"
+  };
+  if(!data.customer_name||data.total<=0){
+    message("orderMsg","Müştərinin adını və məbləği daxil edin.");
+    return;
+  }
+  const {error}=await db.from("orders").insert(data);
+  if(error){message("orderMsg","Xəta: "+error.message);return;}
+  message("orderMsg","Sifariş yadda saxlandı.");
+  ["customerName","customerPhone","orderAddress","orderItems","orderTotal"].forEach(id=>$(id).value="");
+  await refreshAll();
+};
 
-if(error){
-el("items").textContent="Xəta: "+error.message;
-return;
+$("saveProduct").onclick=async()=>{
+  const id=$("productId").value;
+  const data={
+    name:$("productName").value.trim(),
+    category:$("productCategory").value,
+    description:$("productDescription").value.trim(),
+    price:Number($("productPrice").value||0),
+    image_url:$("productImage").value.trim(),
+    is_active:true,
+    is_available:true
+  };
+  if(!data.name){message("productMsg","Məhsulun adını yaz.");return;}
+  const result=id
+    ?await db.from("menu_items").update(data).eq("id",id)
+    :await db.from("menu_items").insert(data);
+  if(result.error){message("productMsg","Xəta: "+result.error.message);return;}
+  message("productMsg","Məhsul yadda saxlandı.");
+  clearProduct();
+  await refreshAll();
+};
+
+function clearProduct(){
+  $("productId").value="";
+  ["productName","productPrice","productDescription","productImage"].forEach(id=>$(id).value="");
+  $("productCategory").value="Maki";
 }
+$("clearProduct").onclick=clearProduct;
 
-allItems=data||[];
-renderItems();
-}
+window.editProduct=id=>{
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  $("productId").value=p.id;
+  $("productName").value=p.name||"";
+  $("productCategory").value=p.category||"Maki";
+  $("productPrice").value=p.price||0;
+  $("productDescription").value=p.description||"";
+  $("productImage").value=p.image_url||"";
+  openPage("menu");
+  window.scrollTo(0,0);
+};
 
-function renderItems(){
+window.deleteProduct=async id=>{
+  if(!confirm("Məhsul silinsin?"))return;
+  const {error}=await db.from("menu_items").delete().eq("id",id);
+  if(error)alert(error.message);
+  else await refreshAll();
+};
 
-const q=el("search").value.toLowerCase();
-const box=el("items");
+$("productSearch").oninput=()=>{
+  const q=$("productSearch").value.toLowerCase();
+  document.querySelectorAll("#productList .item").forEach(x=>{
+    x.style.display=x.textContent.toLowerCase().includes(q)?"":"none";
+  });
+};
 
-box.innerHTML="";
+$("addExpense").onclick=async()=>{
+  const data={
+    title:$("expenseTitle").value.trim(),
+    amount:Number($("expenseAmount").value||0),
+    category:$("expenseCategory").value,
+    note:$("expenseNote").value.trim(),
+    expense_date:dateToday()
+  };
+  if(!data.title||data.amount<=0){
+    message("expenseMsg","Xərcin adını və məbləğini daxil et.");
+    return;
+  }
+  const {error}=await db.from("expenses").insert(data);
+  if(error){message("expenseMsg","Xəta: "+error.message);return;}
+  message("expenseMsg","Xərc yadda saxlandı.");
+  ["expenseTitle","expenseAmount","expenseNote"].forEach(id=>$(id).value="");
+  await refreshAll();
+};
 
-const list=allItems.filter(x=>
-JSON.stringify(x).toLowerCase().includes(q)
-);
+$("addStock").onclick=async()=>{
+  const data={
+    name:$("stockName").value.trim(),
+    quantity:Number($("stockQuantity").value||0),
+    unit:$("stockUnit").value,
+    min_quantity:Number($("stockMinimum").value||0),
+    unit_cost:Number($("stockCost").value||0)
+  };
+  if(!data.name){message("stockMsg","Ərzağın adını daxil et.");return;}
+  const {error}=await db.from("inventory_items").insert(data);
+  if(error){message("stockMsg","Xəta: "+error.message);return;}
+  message("stockMsg","Anbara əlavə edildi.");
+  ["stockName","stockQuantity","stockMinimum","stockCost"].forEach(id=>$(id).value="");
+  await refreshAll();
+};
 
-if(!list.length){
-box.textContent="Məhsul tapılmadı.";
-return;
-}
-
-list.forEach(item=>{
-
-const card=document.createElement("div");
-card.className="item";
-
-const title=document.createElement("strong");
-title.textContent=item.name||"Adsız məhsul";
-
-const detail=document.createElement("small");
-detail.textContent=(item.category||"Kateqoriyasız")+" · "+(item.price??"—")+" AZN";
-
-const actions=document.createElement("div");
-actions.className="row";
-
-const edit=document.createElement("button");
-edit.textContent="Redaktə et";
-edit.onclick=()=>editItem(item);
-
-const del=document.createElement("button");
-del.textContent="Sil";
-del.className="danger";
-del.onclick=()=>deleteItem(item.id);
-
-actions.append(edit,del);
-card.append(title,detail,actions);
-box.append(card);
-
-});
-}
-
-function editItem(item){
-
-editingId=item.id;
-el("editor").value=JSON.stringify(item,null,2);
-
-status("Redaktə edilir: "+item.name);
-
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function newItem(){
-
-editingId=null;
-
-el("editor").value=JSON.stringify({
-name:"",
-category:"Maki",
-description:"",
-price:0,
-image_url:"",
-is_available:true
-},null,2);
-
-status("Yeni məhsul əlavə etməyə hazırsan.");
-}
-
-async function saveItem(){
-
-let item;
-
-try{
-item=JSON.parse(el("editor").value);
-}catch(e){
-status("JSON formatında xəta var.");
-return;
-}
-
-if(!item||Array.isArray(item)||!item.name){
-status("Məhsulun adı boş ola bilməz.");
-return;
-}
-
-const id=editingId;
-
-delete item.id;
-
-status("Yadda saxlanılır...");
-
-const result=id!==null
-?await db.from(TABLE).update(item).eq("id",id)
-:await db.from(TABLE).insert(item);
-
-if(result.error){
-status("Xəta: "+result.error.message);
-return;
-}
-
-status("Məhsul yadda saxlanıldı.");
-
-newItem();
-await loadItems();
-}
-
-async function deleteItem(id){
-
-if(id===undefined||id===null){
-status("Məhsul ID-si tapılmadı.");
-return;
-}
-
-if(!confirm("Məhsulu silmək istəyirsən?"))return;
-
-const {error}=await db
-.from(TABLE)
-.delete()
-.eq("id",id);
-
-if(error){
-status("Silinmə xətası: "+error.message);
-return;
-}
-
-status("Məhsul silindi.");
-await loadItems();
-}
-
-async function logout(){
-
-await db.auth.signOut();
-el("password").value="";
-loginView("Çıxış edildi.");
-}
-
-db.auth.onAuthStateChange(event=>{
-if(event==="SIGNED_OUT")loginView();
-});
+window.adjustStock=async(id,direction)=>{
+  const s=stocks.find(x=>x.id===id);
+  if(!s)return;
+  const amount=Number(prompt("Miqdarı daxil et ("+s.unit+")","1"));
+  if(!amount||amount<=0)return;
+  const newQuantity=Math.max(0,Number(s.quantity)+direction*amount);
+  const {error}=await db.from("inventory_items")
+    .update({quantity:newQuantity}).eq("id",id);
+  if(error)alert(error.message);
+  else await refreshAll();
+};
 
 (async()=>{
-const {data:{session}}=await db.auth.getSession();
-if(session)await checkAdmin();
+  const {data:{session}}=await db.auth.getSession();
+  if(session){
+    try{await checkAdmin();}
+    catch(e){message("loginMsg",e.message);}
+  }
 })();
 </script>
 </body>
